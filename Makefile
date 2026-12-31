@@ -1,4 +1,4 @@
-.PHONY: install dev-backend dev-frontend lint format test evals check
+.PHONY: install dev-backend dev-frontend lint format test evals check data
 
 install:            ## Install backend and frontend dependencies
 	cd backend && uv sync
@@ -23,5 +23,8 @@ test:               ## Run all tests
 
 evals:              ## Offline evals (golden set validation for now; a CI gate from Sprint 4)
 	cd backend && uv run python ../evals/run_evals.py
+
+data:               ## Regenerate the synthetic data pack (trades, SSI, breaks); seeded, deterministic
+	python3 scripts/generate_synthetic_data.py --seed 42
 
 check: lint test evals  ## Lint + test + evals (use before committing / in CI)
